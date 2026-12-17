@@ -1,4 +1,4 @@
--- BM-IMMOBILIER initial schema. Apply only to the explicitly approved project zregwpbbgfjewsnskpbq.
+-- BM-IMMOBILIER initial schema. Apply only to the owner-confirmed project krxpaddciyvjkbbcczaa.
 create extension if not exists pgcrypto;
 create table if not exists public.administrators (
   user_id uuid primary key references auth.users(id) on delete cascade,
