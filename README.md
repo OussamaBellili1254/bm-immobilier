@@ -21,6 +21,12 @@ Le site doit pointer sur le projet indiqué. La connexion Arena actuelle n'a pr�
 - Configurer une protection anti-spam renforcée/rate limiting pour les demandes publiques avant lancement (le formulaire inclut une validation et un champ honeypot).
 - Finaliser mentions légales, politique de confidentialité et détails de conservation des demandes avec les informations vérifiées de l'agence.
 
+## Filigrane des photos
+
+Le logo PNG officiel transparent est `public/bm-immobilier-logo.png`. Chaque nouvelle photo admin conserve l'original dans un chemin privé `originals/`, puis écrit la version publique optimisée WebP (logo centré à 45 %, maximum 2 560 px par côté) dans `watermarked/`. `property_photos.watermark_version` rend le traitement idempotent. Pour les anciennes photos, un administrateur peut ouvrir **Admin → Biens** puis lancer **Filigraner les photos existantes**; la reprise télécharge toujours l'original et n'écrase jamais ce fichier source.
+
+Migration de stockage suivie par Supabase : `20261217231154_property_photo_watermark_metadata.sql`. Le bucket demeure privé; la politique de stockage ne rend lisible publiquement que le chemin dérivé indiqué par `storage_path`.
+
 ## Vercel
 
-Importer `OussamaBellili1254/bm-immobilier` dans Vercel, framework Vite, commande de build `npm run build`, sortie `dist`, variables `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY`. Le projet Vercel existant n'était pas visible dans le compte connecté; aucun projet n'a été créé et aucun déploiement effectué.
+Le projet utilise Vite : framework Vite, répertoire racine `.`, commande de build `npm run build`, sortie `dist`, et variables frontend publiques `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` (clé publishable/anon uniquement, jamais de clé service-role). Les routes client sont réécrites vers `index.html` par `vercel.json`. Ne jamais committer `.env` ou `.env.local`; `.env.example` documente uniquement les noms des variables.
