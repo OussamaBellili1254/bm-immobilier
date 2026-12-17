@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://YOUR-DOMAIN/</loc></url>
+  <url><loc>https://YOUR-DOMAIN/biens</loc></url>
+  <url><loc>https://YOUR-DOMAIN/vente</loc></url>
+  <url><loc>https://YOUR-DOMAIN/location</loc></url>
+  <url><loc>https://YOUR-DOMAIN/a-propos</loc></url>
+  <url><loc>https://YOUR-DOMAIN/contact</loc></url>
+  <url><loc>https://YOUR-DOMAIN/mentions-legales</loc></url>
+  <url><loc>https://YOUR-DOMAIN/confidentialite</loc></url>
+</urlset>
