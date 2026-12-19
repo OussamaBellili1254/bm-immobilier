@@ -13,7 +13,7 @@ async function decodeImage(blob:Blob):Promise<DecodedImage>{
 // detaches it, so subsequent drawImage calls fail even though the cache is present.
 let cachedLogo:Promise<DecodedImage>|undefined;
 function getLogo():Promise<DecodedImage>{
- if(!cachedLogo)cachedLogo=fetch(WATERMARK_LOGO_URL,{cache:'force-cache'}).then(response=>{if(!response.ok)throw new Error('Le logo officiel BM-IMMOBILIER est introuvable.');return response.blob()}).then(decodeImage);
+ if(!cachedLogo)cachedLogo=fetch(WATERMARK_LOGO_URL,{cache:'force-cache'}).then(response=>{if(!response.ok)throw new Error('Le logo officiel n’a pas pu être chargé.');return response.blob()}).then(decodeImage);
  return cachedLogo;
 }
 /** Center the unchanged logo, sized against the shorter edge so its proportions

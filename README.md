@@ -1,32 +1,25 @@
-# BM-IMMOBILIER
+# Jackpot Immo
 
-Site immobilier responsive en français, construit avec React, TypeScript, Vite et Supabase. L'interface n'inclut aucun bien fictif ni coordonnées d'agence inventées.
+Site immobilier responsive en français, construit avec React, TypeScript, Vite et Supabase. Les identifiants techniques historiques du dépôt, du package et du projet Supabase BM-IMMOBILIER restent inchangés; seul le nom de marque affiché est passé à Jackpot Immo.
 
-## Démarrage
+## Développement
 
 1. `npm install`
-2. Copier `.env.example` vers `.env.local` et renseigner l'URL Supabase et la clé publique (publishable/anon). La clé `service_role` ne doit jamais être utilisée côté client.
-3. Appliquer `supabase/migrations/202612170001_initial_schema.sql` au projet BM-IMMOBILIER autorisé.
-4. Créer un utilisateur via Supabase Auth. Faire ajouter son `user_id` par un propriétaire de projet autorisé dans `public.administrators` via le SQL Editor. Ne pas exposer de formulaire d'inscription publique.
-5. `npm run dev`; production: `npm run build`.
+2. Copier `.env.example` vers `.env.local` et renseigner `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` avec l'URL du projet autorisé et sa clé publishable/anon. Ne jamais utiliser une clé service-role dans l'application web.
+3. Projet Supabase utilisé : `krxpaddciyvjkbbcczaa`. Les migrations à appliquer se trouvent dans `supabase/migrations/`.
+4. L'accès administrateur est réservé aux comptes dont l'identifiant figure dans `public.administrators`; l'application vérifie le compte et les politiques RLS protègent les opérations. Ne pas activer l'inscription publique.
+5. `npm run dev`; validation : `npm run test:watermark` et `npm run build`.
 
-Le site doit pointer sur le projet indiqué. La connexion Arena actuelle n'a présenté qu'un autre projet Supabase (réf. `ykikgmiuqbotdmggeajj`), donc aucune migration n'a été lancée dessus. Ne pas appliquer les migrations à ce projet par erreur. Référence demandée par le propriétaire : `zregwpbbgfjewsnskpbq`.
+## Données privées et photos
 
-## Configuration opérationnelle à terminer
+Le numéro du propriétaire est conservé dans `property_private_contacts`, séparé des biens lisibles publiquement. La table n'accorde aucun privilège à `anon`, et sa politique RLS autorise les opérations uniquement à `public.is_agency_admin()`.
 
-- Confirmer que le projet connecté `zregwpbbgfjewsnskpbq` est autorisé et reconnecter le compte Supabase correspondant.
-- Remplacer `YOUR-DOMAIN` dans sitemap et robots après validation du domaine réel.
-- Ajouter le logo fourni dans `public/` et l'utiliser au lieu du monogramme provisoire typographique (aucun fichier logo n'était présent dans le dépôt).
-- Ajouter les fonctionnalités d'édition/création complètes des biens, de gestion photo dans l'admin et les paramètres de contact. La migration propose les tables, politiques et bucket privé.
-- Configurer une protection anti-spam renforcée/rate limiting pour les demandes publiques avant lancement (le formulaire inclut une validation et un champ honeypot).
-- Finaliser mentions légales, politique de confidentialité et détails de conservation des demandes avec les informations vérifiées de l'agence.
+Les photos originales sont conservées séparément dans le bucket privé `property-photos`; les galeries utilisent les dérivés filigranés WebP. Le logo actuellement présent dans `public/bm-immobilier-logo.png` et utilisé par le filigrane est encore l'ancien logo BM-IMMOBILIER. Le remplacer par le fichier officiel Jackpot Immo dès qu'il sera fourni; ne pas le remplacer par un logo recréé. Le système de traitement des photos existantes est disponible dans **Admin → Biens**.
 
-## Filigrane des photos
+## Marque et informations à fournir
 
-Le logo PNG officiel transparent est `public/bm-immobilier-logo.png`. Chaque nouvelle photo admin conserve l'original dans un chemin privé `originals/`, puis écrit la version publique optimisée WebP (logo centré à 45 %, maximum 2 560 px par côté) dans `watermarked/`. `property_photos.watermark_version` rend le traitement idempotent. Pour les anciennes photos, un administrateur peut ouvrir **Admin → Biens** puis lancer **Filigraner les photos existantes**; la reprise télécharge toujours l'original et n'écrase jamais ce fichier source.
+L'interface, les métadonnées SEO et le nom d'agence public ont été mis à jour vers **Jackpot Immo**. Le logo officiel Jackpot Immo reste à fournir. Les coordonnées existantes (téléphone, adresse e-mail, adresse) sont conservées, notamment `agenceimmobilierebm@gmail.com`; elles ne seront changées qu'après réception des nouvelles coordonnées confirmées. Les mentions légales comportent toujours des champs à compléter avec les informations officielles de l'agence.
 
-Migration de stockage suivie par Supabase : `20261217231154_property_photo_watermark_metadata.sql`. Le bucket demeure privé; la politique de stockage ne rend lisible publiquement que le chemin dérivé indiqué par `storage_path`.
+## Déploiement
 
-## Vercel
-
-Le projet utilise Vite : framework Vite, répertoire racine `.`, commande de build `npm run build`, sortie `dist`, et variables frontend publiques `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` (clé publishable/anon uniquement, jamais de clé service-role). Les routes client sont réécrites vers `index.html` par `vercel.json`. Ne jamais committer `.env` ou `.env.local`; `.env.example` documente uniquement les noms des variables.
+Vercel : framework Vite, répertoire racine `.`, commande de build `npm run build`, sortie `dist`, réécritures SPA dans `vercel.json`. Variables frontend à configurer dans les environnements Vercel Production, Preview et Development : `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (clé publishable/anon uniquement). Ne jamais committer `.env` ou `.env.local`; `.env.example` ne contient que les noms des variables.
